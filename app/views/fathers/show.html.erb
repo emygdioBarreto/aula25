@@ -1,0 +1,15 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @father %>
+<hr>
+<% if @father.photo.attached? %>
+  <p><strong>Foto:</strong></p>
+  <%= image_tag @father.photo, style: "max-width: 200px; border-radius: 8px;" %>
+<% end %>
+
+<div>
+  <%= link_to "Edit this father", edit_father_path(@father) %> |
+  <%= link_to "Back to fathers", fathers_path %>
+
+  <%= button_to "Destroy this father", @father, method: :delete %>
+</div>

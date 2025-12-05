@@ -1,0 +1,35 @@
+<div id="<%= dom_id father %>">
+  <p>
+    <strong>Nome:</strong>
+    <%= father.name %>
+  </p>
+
+  <p>
+    <strong>CPF:</strong>
+    <%= father.cpf %>
+  </p>
+
+  <p>
+    <strong>E-mail:</strong>
+    <%= father.email %>
+  </p>
+
+  <p>
+    <strong>Ocupação:</strong>
+    <%= father.occupation&.description %>
+  </p>
+
+  <h3>Filhos</h3>
+  <% if father.children.any? %>
+    <ul>
+      <% father.children.each do |child| %>
+        <li>
+          <strong><%= "#{child.name} - #{pegar_sexo(child.sex)}"  %></strong>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>Nenhum filho registrado.</p>
+  <% end %>
+
+</div>
